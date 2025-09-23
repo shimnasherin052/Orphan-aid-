@@ -1,0 +1,128 @@
+{% extends "orpahnaid.html" %}
+{% block body %}
+
+<div class="container py-4">
+  <div class="card shadow-sm border-0 rounded-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center rounded-top">
+      <h4 class="mb-0"><i class="bi bi-house-heart-fill me-2"></i> Orphanage</h4>
+        <i class="bi bi-plus-circle-dotted me-1"></i>
+
+      </a>
+    </div>
+
+    <div class="card-body">
+      {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          <i class="bi bi-info-circle-fill me-2"></i> {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+      {% endif %}
+
+      <!-- Controls -->
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+        <div class="d-flex align-items-center mb-2">
+          <label class="me-2 mb-0 fw-semibold">Show</label>
+          <select id="entriesSelect" class="form-select form-select-sm shadow-sm" style="width: 80px;">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+          </select>
+          <label class="ms-2 mb-0 fw-semibold">entries</label>
+        </div>
+
+        <div class="input-group mb-2" style="max-width: 300px;">
+          <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+          <input type="text" id="tableSearch" class="form-control shadow-sm" placeholder="Search orphanages...">
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive">
+        <table id="orphanageTable" class="table table-hover align-middle">
+          <thead class="table-primary text-center">
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Reg No</th>
+              <th>Address</th>
+              <th>Estd.</th>
+              <th>Contact</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr>
+              <td class="text-center"><span class="badge bg-secondary">{{ forloop.counter }}</span></td>
+              <td class="fw-semibold">{{ i.orphanagename }}</td>
+              <td>{{ i.regitation_num }}</td>
+              <td>
+                <small class="text-muted">
+                  {{ i.place }}, {{ i.post }} - {{ i.pin }}<br>
+                  {{ i.district }}, {{ i.state }}
+                </small>
+              </td>
+              <td><span class="badge bg-info">{{ i.established_year }}</span></td>
+              <td>
+                <i class="bi bi-envelope-fill text-primary me-1"></i> {{ i.email }}<br>
+                <i class="bi bi-telephone-fill text-success me-1"></i> {{ i.contactno }}
+              </td>
+
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Info & Pagination -->
+      <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap">
+        <div id="tableInfo" class="small text-muted"></div>
+        <div id="paginationControls" class="d-flex flex-wrap gap-1"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+  $(document).ready(function () {
+    var table = $("#orphanageTable").DataTable({
+      dom: "t",
+      order: [[0, "asc"]],
+      pageLength: 10
+    });
+
+    $("#tableSearch").on("keyup", function () {
+      table.search(this.value).draw();
+    });
+
+    $("#entriesSelect").on("change", function () {
+      table.page.len(parseInt($(this).val())).draw();
+    });
+
+    function updateTableInfo() {
+      const info = table.page.info();
+      $("#tableInfo").text(`Showing ${info.start + 1} to ${info.end} of ${info.recordsDisplay} entries`);
+
+      let pagination = "";
+      for (let i = 0; i < info.pages; i++) {
+        pagination += `<button class="btn btn-sm ${i === info.page ? 'btn-primary' : 'btn-outline-primary'} page-btn" data-page="${i}">${i + 1}</button>`;
+      }
+      $("#paginationControls").html(pagination);
+    }
+
+    $(document).on("click", ".page-btn", function () {
+      table.page($(this).data("page")).draw("page");
+      updateTableInfo();
+    });
+
+    table.on("draw", function () {
+      updateTableInfo();
+    });
+
+    updateTableInfo();
+  });
+</script>
+{% endblock %}

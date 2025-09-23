@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orphan Aid - Empowering Orphans</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: #1f2a44;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .navbar .logo {
+            color: #fff;
+            font-size: 28px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .navbar .nav-links li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .navbar .nav-links li a:hover {
+            color: #dbeafe;
+            transform: translateY(-2px);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #1e40af;
+            min-width: 180px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            border-radius: 8px;
+            top: 100%;
+            left: 0;
+            padding: 8px 0;
+        }
+
+        .dropdown-content a {
+            color: #fff;
+            padding: 12px 20px;
+            display: block;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #3b82f6;
+            border-radius: 5px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            margin-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero .slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+        }
+
+        .hero .slide.active {
+            opacity: 1;
+        }
+
+        .hero .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.45));
+            z-index: 0;
+        }
+
+        .hero .content {
+            max-width: 900px;
+            padding: 40px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(-50px);
+            animation: slideInDown 1.2s ease-out forwards;
+        }
+
+        .hero p {
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 32px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 20px;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideInUp 1.2s ease-out forwards 0.3s;
+        }
+
+        .hero .btn {
+            background: linear-gradient(90deg, #3b82f6, #1e40af);
+            color: #fff;
+            padding: 16px 36px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1.2s ease-out forwards 0.6s;
+        }
+
+        .hero .btn:hover {
+            background: linear-gradient(90deg, #1e40af, #1e3a8a);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            margin-top: 60px;
+            margin-bottom: 60px;
+        }
+
+        .about h2 {
+            text-align: center;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: #1e3a8a;
+        }
+
+        .about p {
+            font-size: 18px;
+            font-weight: 400;
+            color: #4b5563;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Needs Section */
+        .needs {
+            padding: 100px 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+            margin-bottom: 60px;
+        }
+
+        .needs h2 {
+            text-align: center;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #1e3a8a;
+        }
+
+        .needs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .need-card {
+            background-color: #fff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: transform 0.6s, opacity 0.6s, box-shadow 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .need-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .need-card:hover::after {
+            content: 'Support Now';
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: linear-gradient(90deg, #3b82f6, #1e40af);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        .need-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .need-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .need-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1e3a8a;
+        }
+
+        .need-card p {
+            font-size: 1rem;
+            color: #4b5563;
+            line-height: 1.7;
+            padding: 12px;
+        }
+
+        /* Orphanages Section */
+        .orphanages {
+            padding: 100px 24px;
+            background-color: #f1f5f9;
+            margin-bottom: 60px;
+        }
+
+        .orphanages h2 {
+            text-align: center;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #1e3a8a;
+        }
+
+        .orphanage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .orphanage-card {
+            background-color: #fff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: transform 0.6s, opacity 0.6s, box-shadow 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .orphanage-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .orphanage-card:hover::after {
+            content: 'Learn More';
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: linear-gradient(90deg, #3b82f6, #1e40af);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        .orphanage-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .orphanage-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .orphanage-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1e3a8a;
+        }
+
+        .orphanage-card p {
+            font-size: 1rem;
+            color: #4b5563;
+            line-height: 1.7;
+            padding: 12px;
+        }
+
+        /* Photo Gallery Section */
+        .gallery {
+            padding: 100px 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+            margin-bottom: 60px;
+        }
+
+        .gallery h2 {
+            text-align: center;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #1e3a8a;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: transform 0.6s, opacity 0.6s, box-shadow 0.4s;
+            cursor: pointer;
+        }
+
+        .gallery-item.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: 'View';
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: linear-gradient(90deg, #3b82f6, #1e40af);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 12px;
+            box-shadow: 0 0 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox .close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox .close:hover {
+            color: #3b82f6;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            color: #fff;
+            padding: 80px 24px;
+            text-align: center;
+        }
+
+        .footer .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .footer p {
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 24px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+            padding: 12px;
+        }
+
+        .footer .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 24px;
+        }
+
+        .footer .social-links a {
+            color: #fff;
+            font-size: 24px;
+            text-decoration: none;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .footer .social-links a:hover {
+            color: #dbeafe;
+            transform: translateY(-3px);
+        }
+
+        .footer .contact-info {
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .needs-grid, .orphanage-grid, .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 18px;
+                padding: 12px;
+            }
+
+            .navbar .container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .navbar .nav-links {
+                flex-direction: column;
+                gap: 16px;
+                margin-top: 20px;
+            }
+
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                background-color: #1e40af;
+            }
+
+            .gallery-item img {
+                height: 180px;
+            }
+
+            .about, .needs, .orphanages, .gallery {
+                padding: 60px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+                padding: 10px;
+            }
+
+            .about h2, .needs h2, .orphanages h2, .gallery h2 {
+                font-size: 32px;
+            }
+
+            .need-card, .orphanage-card {
+                padding: 24px;
+            }
+
+            .navbar .logo {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">Orphan Aid</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#needs">Needs</a></li>
+                <li><a href="/myapp/vieworphanages_index/">Orphanages</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li class="dropdown">
+                    <a href="#">Categories</a>
+                    <div class="dropdown-content">
+                        <a href="#">Food</a>
+                        <a href="#">Clothing</a>
+                        <a href="#">Medicines</a>
+                        <a href="#">Utilities</a>
+                    </div>
+                </li>
+                <li><a href="/myapp/loginget/">Donate</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="slideshow">
+            <div class="slide" style="background-image: url('https://wallpapercave.com/wp/wp3096505.jpg');"></div>
+            <div class="slide" style="background-image: url('https://wallpapercave.com/wp/wp3096528.jpg');"></div>
+            <div class="slide" style="background-image: url('https://cdn.vanguardngr.com/wp-content/uploads/2023/05/image-123.png');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1593113598332-3966f7af4785');"></div>
+        </div>
+        <div class="overlay"></div>
+        <div class="content">
+            <h1 class="slide-text" data-slide="0">Empowering Every Child</h1>
+            <p class="slide-text" data-slide="0">Join us in providing love, care, and opportunities to orphaned children, ensuring they have a bright future filled with hope.</p>
+            <h1 class="slide-text" data-slide="1">Building Strong Foundations</h1>
+            <p class="slide-text" data-slide="1">Your support helps us supply essential resources like education, healthcare, and nutrition to nurture thriving communities.</p>
+            <h1 class="slide-text" data-slide="2">Creating Lasting Change</h1>
+            <p class="slide-text" data-slide="2">Together, we can transform lives by offering stability, skills, and dreams to children who need it most.</p>
+            <h1 class="slide-text" data-slide="3">Together, We Make a Difference</h1>
+            <p class="slide-text" data-slide="3">Your contributions create nurturing environments, empowering orphaned children to thrive and succeed.</p>
+            <a href="/myapp/loginget/" class="btn">Donate Now</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+
+
+    {% block body %}
+    <section class="about" id="about">
+        <h2>About Orphan Aid</h2>
+        <p>Orphan Aid is a nonprofit platform dedicated to bridging the gap between compassionate donors and the urgent needs of orphanages worldwide. Our mission is to ensure every orphaned child has access to essential resources, including nutritious food, quality clothing, medical care, and educational opportunities.</p>
+        <p>Founded with a vision of hope and compassion, Orphan Aid partners with trusted orphanages to create safe, nurturing environments where children can grow, learn, and dream. We prioritize transparency, allowing donors to track the impact of their contributions through our intuitive platform.</p>
+        <p>Our work goes beyond donations—we foster a sense of community by connecting donors, orphanages, and volunteers. By raising awareness about the challenges faced by orphaned children, we aim to inspire collective action to improve their living conditions and future prospects.</p>
+        <p>At Orphan Aid, we believe every child deserves a chance to thrive. Whether through financial support, in-kind donations, or spreading the word, your involvement helps us build a brighter future for children in need. Join us today in making a lasting difference.</p>
+    </section>
+
+    {% endblock %}
+
+    <!-- Needs Section -->
+    <section class="needs" id="needs">
+        <h2>Categorized Needs for Orphanages</h2>
+        <div class="needs-grid">
+            <div class="need-card">
+                <img src="https://png.pngtree.com/thumb_back/fh260/background/20230904/pngtree-the-fruits-are-all-together-in-a-pile-image_13181607.jpg" alt="Food">
+                <h3>Food</h3>
+                <p>Nutritious meals, including fresh fruits, vegetables, grains, and proteins, support the physical and mental development of children, ensuring no child goes hungry.</p>
+            </div>
+            <div class="need-card">
+                <img src="https://media.timeout.com/images/100514725/image.jpg" alt="Clothing">
+                <h3>Clothing</h3>
+                <p>Seasonal outfits, school uniforms, and footwear keep children comfortable and confident, meeting the diverse needs of growing children.</p>
+            </div>
+            <div class="need-card">
+                <img src="https://images.creativemarket.com/0.1.0/ps/959048/910/559/m2/fpnw/wm1/u9lvzveqmo4qvrdsxer5ubxwaplnrpdlsuh6i3oibfwqovbqvaf2wa0ofvjwqdns-.jpg?1454529590&s=cd77bbe6bdaae23997764972335d3feb" alt="Medicines">
+                <h3>Medicines</h3>
+                <p>Essential medical supplies, including medications and first-aid kits, are critical for maintaining the health of children and preventing illnesses.</p>
+            </div>
+            <div class="need-card">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.VbXG3chaRfNs_Fh3ZQQjHgHaE7?pid=Api&P=0&h=180" alt="Utilities">
+                <h3>Utilities</h3>
+                <p>Hygiene products and school supplies, like soap and notebooks, create a clean and educational environment for daily life.</p>
+            </div>
+            <div class="need-card">
+                <img src="https://images.unsplash.com/photo-1529390079861-0dd7151f7343" alt="Toys">
+                <h3>Toys</h3>
+                <p>Toys and recreational items foster creativity and joy, providing children with opportunities for play and emotional development.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Orphanages Section -->
+    <section class="orphanages" id="orphanages">
+        <h2>Our Partner Orphanages</h2>
+        <div class="orphanage-grid">
+            <div class="orphanage-card">
+                <img src="https://cdnassets.hw.net/ed/93/bbb91d0142bb907df8ae4620f824/orphanage-after.jpg" alt="Orphanage 1">
+                <h3>Youngboys Orphanage</h3>
+                <p>Located in the heart of the city, Youngboys Orphanage is home to 50 children aged 3-18. We focus on holistic development, offering academic education, extracurricular activities, and emotional support to build brighter futures.</p>
+            </div>
+            <div class="orphanage-card">
+                <img src="https://media.istockphoto.com/id/1420972048/photo/foundling-museum-in-bloomsbury-london.jpg?s=612x612&w=0&k=20&c=kEAsFm6xGbuLcCXy0Hi0V1n8sh-APreiVtSXyot1SNc=" alt="Orphanage 2">
+                <h3>Hope Haven</h3>
+                <p>Hope Haven provides a safe environment for 30 children. With dedicated staff, we ensure access to healthcare, counseling, and vocational training to empower children.</p>
+            </div>
+            <div class="orphanage-card">
+                <img src="https://www.wboy.com/wp-content/uploads/sites/43/2022/08/Picture2.png?w=900" alt="Orphanage 3">
+                <h3>Bright Future Home</h3>
+                <p>Bright Future Home supports 40 children with a focus on education and skill-building through tutoring, art programs, and life skills workshops.</p>
+            </div>
+            <div class="orphanage-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTF_lIXWnlPc8c2vEcjyEcxVaRk89u9ZmFkdA&s" alt="Orphanage 4">
+                <h3>Starlight Sanctuary</h3>
+                <p>Starlight Sanctuary nurtures 35 children with personalized care, offering academic support, recreational activities, and a warm, family-like environment to foster growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2>Photo Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.8UZTeUj9gGJdqqriM--sWwHaE8?pid=Api&P=0&h=180" alt="Impact 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://tse2.mm.bing.net/th/id/OIP._-7yZopYcA2m3gDSVW7iuwHaE8?pid=Api&P=0&h=180" alt="Impact 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.ESOQLtSau0WDwRCg6xHAUQHaDt?pid=Api&P=0&h=180" alt="Impact 3">
+            </div>
+            <div class="gallery-item">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.gyD5we9JjI0Jx8gxJ_HcKAHaEv?pid=Api&P=0&h=180" alt="Impact 4">
+            </div>
+            <div class="gallery-item">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.t4a2twLSiHTeHWDBu7Za2AHaEK?pid=Api&P=0&h=180" alt="Impact 5">
+            </div>
+            <div class="gallery-item">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.11L63SxbrEyjLNW8cy0fGAHaEK?pid=Api&P=0&h=180" alt="Impact 6">
+            </div>
+            <div class="gallery-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeN338cpo_D7Ek0P4TDeygjYMNckZzbJjYkQ&s" alt="Impact 7">
+            </div>
+            <div class="gallery-item">
+                <img src="data:image/jpeg;base64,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" alt="Impact 8">
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox">
+        <span class="close">&times;</span>
+        <img src="" alt="Lightbox Image">
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <h3>Orphan Aid</h3>
+            <p>Orphan Aid is committed to supporting orphaned children by providing essential resources and fostering community involvement. Join us in our mission to create a brighter future for every child. Your support can change lives!</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <div class="contact-info">
+                <p>Contact us: info@orphanaid.org | +1 (123) 456-7890</p>
+                <p>Address: 123 Charity Lane, Hope City, HC 12345</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Bootstrap Bundle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- DataTables -->
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+
+
+    <script>
+        $(document).ready(function() {
+            // Scroll animation for cards and gallery items
+            function checkScroll() {
+                $('.need-card, .orphanage-card, .gallery-item').each(function() {
+                    var elementTop = $(this).offset().top;
+                    var windowBottom = $(window).scrollTop() + $(window).height();
+                    if (windowBottom > elementTop + 100) {
+                        $(this).addClass('visible');
+                    }
+                });
+            }
+
+            // Initial check
+            checkScroll();
+
+            // Check on scroll
+            $(window).on('scroll', checkScroll);
+
+            // Smooth scroll for nav links
+            $('a[href*="#"]').on('click', function(e) {
+                e.preventDefault();
+                $('html, body').animate({
+                    scrollTop: $($(this).attr('href')).offset().top - 80
+                }, 800);
+            });
+
+            // Slideshow functionality
+            let currentSlide = 0;
+            const slides = $('.hero .slide');
+            const slideTexts = $('.hero .slide-text');
+
+            function showSlide(index) {
+                slides.removeClass('active').eq(index).addClass('active');
+                slideTexts.hide().filter(`[data-slide="${index}"]`).fadeIn(600);
+            }
+
+            showSlide(currentSlide);
+
+            setInterval(function() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }, 6000);
+
+            // Lightbox functionality
+            $('.gallery-item').on('click', function() {
+                var imgSrc = $(this).find('img').attr('src');
+                $('.lightbox img').attr('src', imgSrc);
+                $('.lightbox').fadeIn(300);
+            });
+
+            $('.lightbox .close').on('click', function() {
+                $('.lightbox').fadeOut(300);
+            });
+
+            $('.lightbox').on('click', function(e) {
+                if (e.target === this) {
+                    $('.lightbox').fadeOut(300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
